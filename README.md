@@ -66,7 +66,9 @@ The app is configured to deploy automatically to Quave Cloud via GitHub Actions.
 
 A failed sync, or calendar events that fail to write, is reported **once**, from
 `sync()`, as one Slack error. When `T3_SLACK_BOT_USER_ID` is set it mentions **t3fn**,
-which starts a T3 thread on this repository, investigates and opens a fix PR.
+which starts a T3 thread on this repository. The thread first checks `main` and open
+PRs for an existing fix; otherwise it opens one fix PR and merges it without human
+review (see [AGENTS.md](AGENTS.md)).
 
 ## How It Works
 
